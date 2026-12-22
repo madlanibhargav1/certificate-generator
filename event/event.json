@@ -1,14 +1,14 @@
 {
-  "title": "Event nu naam",
-  "eventId": "mxyzkxj5",
-  "salt": "04cc3dd9ab2e1d7de5e1bead",
+  "title": "AWS SBG Introduction – Cloud Community and Opportunities",
+  "eventId": "mxyzw4vo",
+  "salt": "15ff4243262a2436e6dd87c6",
   "oneCertificatePerEmail": true,
   "layout": {
-    "centerX": 620.4,
-    "baselineY": 220.403,
-    "fontSize": 22,
-    "minFontSize": 13,
-    "maxWidth": 330
+    "leftX": 75,
+    "baselineY": 363.12,
+    "fontSize": 54,
+    "minFontSize": 24,
+    "maxWidth": 500
   },
-  "placeholderFontSize": 22
+  "placeholderFontSize": 72
 }
