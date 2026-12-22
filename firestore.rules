@@ -1,0 +1,15 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // One document per certificate that was handed out. Anyone can check one id and create it once;
+    // nobody can list, change or delete anything from the website.
+    match /{col}/{id} {
+      allow get: if col.matches('claims-.*');
+      allow create: if col.matches('claims-.*')
+                    && id.size() == 64
+                    && request.resource.data.keys().hasOnly(['t'])
+                    && request.resource.data.t is string
+                    && request.resource.data.t.size() < 40;
+    }
+  }
+}
