@@ -1,0 +1,14 @@
+{
+  "title": "Event nu naam",
+  "eventId": "mxyxzafg",
+  "salt": "aebe57373b4eb911115f5b80",
+  "oneCertificatePerEmail": true,
+  "layout": {
+    "centerX": 620.4,
+    "baselineY": 220.403,
+    "fontSize": 22,
+    "minFontSize": 13,
+    "maxWidth": 330
+  },
+  "placeholderFontSize": 22
+}
