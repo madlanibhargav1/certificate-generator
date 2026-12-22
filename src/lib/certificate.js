@@ -7,15 +7,14 @@ let placeholderFontSize = 22
 // Same typeface the template uses (Carlito, SIL OFL), pre-subset to Latin (A–Z, accents) to stay small.
 const FONT_URL = `${BASE}fonts/Carlito-Latin.ttf`
 
-// Where the original "[STUDENT NAME]" sat, in PDF points (page is 841.89 x 595.30).
-// The template draws it as live text: 22pt Carlito, white, baseline y=220.403.
-// We centre the name on the same cell as "Proudly present to" and the signature line.
+// Where the original "Student Name" sits, in PDF points (page is 1200 x 675.12).
+// The template draws it as live text: 54pt (72 Tf at 0.75 scale), white, left x=75, baseline y=363.12.
 let NAME = {
-  centerX: 620.4,
-  baselineY: 220.403,
-  fontSize: 22,
-  minFontSize: 13, // long names shrink down to this, never overlap the cell edges
-  maxWidth: 330,
+  leftX: 75,
+  baselineY: 363.12,
+  fontSize: 54,
+  minFontSize: 24,
+  maxWidth: 500,
   color: rgb(1, 1, 1),
 }
 
@@ -94,7 +93,8 @@ export async function generateCertificatePdf(name) {
 
   // keep the name visually centred on the same line when the font shrinks
   const y = NAME.baselineY + (NAME.fontSize - size) * 0.35
-  page.drawText(name, { x: NAME.centerX - width / 2, y, size, font, color: NAME.color })
+  const x = NAME.leftX ?? NAME.centerX - width / 2
+  page.drawText(name, { x, y, size, font, color: NAME.color })
 
   pdfDoc.setTitle(`AWS SBG SLTIET Certificate – ${name}`)
   pdfDoc.setAuthor('AWS Student Builder Group – SLTIET')
